@@ -1,8 +1,25 @@
+private MonthlyForcastView calculateFcastEmplPaidHrs(MonthlyForcastView FcastEmplProdHrsData, MonthlyForcastView NPPercentFcastExcludesCLData)
 {
-  "servers": {
-    "playwright-platform": {
-      "type": "http",
-      "url": "https://playwright-mcp-hca-zqt-dev-blu.np.k8s.medcity.net/mcp"
-    }
-  }
+    return new MonthlyForcastView()
+    {
+        Jan = CalcPaidHrs(FcastEmplProdHrsData.Jan, NPPercentFcastExcludesCLData.Jan),
+        Feb = CalcPaidHrs(FcastEmplProdHrsData.Feb, NPPercentFcastExcludesCLData.Feb),
+        Mar = CalcPaidHrs(FcastEmplProdHrsData.Mar, NPPercentFcastExcludesCLData.Mar),
+        Apr = CalcPaidHrs(FcastEmplProdHrsData.Apr, NPPercentFcastExcludesCLData.Apr),
+        May = CalcPaidHrs(FcastEmplProdHrsData.May, NPPercentFcastExcludesCLData.May),
+        Jun = CalcPaidHrs(FcastEmplProdHrsData.Jun, NPPercentFcastExcludesCLData.Jun),
+        Jul = CalcPaidHrs(FcastEmplProdHrsData.Jul, NPPercentFcastExcludesCLData.Jul),
+        Aug = CalcPaidHrs(FcastEmplProdHrsData.Aug, NPPercentFcastExcludesCLData.Aug),
+        Sep = CalcPaidHrs(FcastEmplProdHrsData.Sep, NPPercentFcastExcludesCLData.Sep),
+        Oct = CalcPaidHrs(FcastEmplProdHrsData.Oct, NPPercentFcastExcludesCLData.Oct),
+        Nov = CalcPaidHrs(FcastEmplProdHrsData.Nov, NPPercentFcastExcludesCLData.Nov),
+        Dec = CalcPaidHrs(FcastEmplProdHrsData.Dec, NPPercentFcastExcludesCLData.Dec)
+    };
+}
+
+// decimal avoids double precision errors (e.g. 927.9999999 truncating to 927)
+private static double CalcPaidHrs(double prodHrs, double npPercent)
+{
+    decimal result = (decimal)prodHrs / (1m - ((decimal)npPercent / 100m));
+    return (double)Math.Truncate(result);
 }
